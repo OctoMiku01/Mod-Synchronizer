@@ -36,6 +36,7 @@ Fabric-Mod (`modsync`, Paket `io.github.octomiku01.modsync`) für Minecraft 26.3
 
 ## Wichtige Konventionen & Besonderheiten
 
+- **`AGENTS.md` immer mitpflegen:** Sie ist die geräteübergreifende Erinnerung für dieses Projekt. Bei jeder Änderung an Architektur, Befehlen, Versionen, Branches, Entscheidungen oder Stolperfallen im selben Commit aktualisieren und Veraltetes ersetzen statt nur anzuhängen; keine Secrets oder privaten Daten eintragen. Gepusht wird nur nach Freigabe des Nutzers.
 - **`core/` Minecraft-frei halten**: Keine `net.minecraft.*`- oder Fabric-Client-Imports in `core/`, weil `ApplyHelper` nach dem Beenden des Spiels als eigenständiger Java-Prozess läuft.
 - **26.3 vs. 26.2 bei Ordnerdialogen**: MC 26.3 enthält kein `tinyfd` mehr – `ExportScreen` auf `main` nutzt `org.lwjgl.sdl.SDLDialog` (mit statischem Callback). Beim Portieren/Backporten zwischen `main` und `mc/26.2` diesen Unterschied beachten.
 - **Schutz bestehender Installationen**: Nur selbst verwaltete Jars (`.modsync/state.json`) oder andere Versionen derselben `modId` ersetzen/löschen; lokal geänderte Nutzer-Dateien nicht ungefragt überschreiben; `files` aus Listen dürfen niemals nach `mods/`, `saves/`, `logs/` oder `.modsync/` schreiben.
